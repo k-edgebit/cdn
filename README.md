@@ -9,7 +9,7 @@
 #### CORS
  - * 허용 → 어디서든 이미지/JS 가져올 수 있음
  - always 옵션 → 에러 응답에도 헤더 유지 (중요)
- 
+
 #### OPTIONS 처리
  - 브라우저 preflight 요청 대응
 
@@ -20,6 +20,26 @@
 #### 캐싱 전략
  - JS/CSS/이미지 → immutable (최강 캐싱)
  - HTML → no-cache (항상 재검증)
+
+#### Brotli vs gzip 우선순위
+ - 브라우저가 Brotli 지원 → Brotli 사용
+ - 아니면 → gzip fallback
+👉 자동으로 협상됨 (Accept-Encoding)
+
+#### brotli_static on (성능 핵심)
+
+```bash
+# 미리 압축
+brotli app.js -o app.js.br
+gzip -k app.js
+```
+ → 요청 시 CPU 사용 없이 바로 응답
+ → CDN처럼 동작
+
+#### 주의
+ - Alpine 패키지의 Brotli 모듈은 버전 의존 있음
+ - 빌드 실패 시:
+   → nginx:mainline-alpine 사용 추천
 
 ### 폴더 구조
 
