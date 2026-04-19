@@ -1,0 +1,44 @@
+## 개발용 CDN 서버
+
+### 핵심 설명
+
+#### gzip
+ - 1KB 이상 파일만 압축 (gzip_min_length 1024)
+ - JS, CSS, JSON 등만 압축 (이미지 제외 → 이미 압축됨)
+
+#### CORS
+ - * 허용 → 어디서든 이미지/JS 가져올 수 있음
+ - always 옵션 → 에러 응답에도 헤더 유지 (중요)
+ 
+#### OPTIONS 처리
+ - 브라우저 preflight 요청 대응
+
+#### ETag 강화
+ - etag on + if_modified_since exact
+   → 브라우저가 304 응답 적극 활용
+
+#### 캐싱 전략
+ - JS/CSS/이미지 → immutable (최강 캐싱)
+ - HTML → no-cache (항상 재검증)
+
+### 폴더 구조
+
+project/
+├── Dockerfile
+├── nginx.conf
+└── static/
+    ├── image.png
+    └── test.js
+
+### 실행 방법
+
+```bash
+docker build -t my-cdn .
+docker run -d -p 8080:80 my-cdn
+```
+
+### 접속:
+
+```
+http://localhost:8080/image.png
+```
